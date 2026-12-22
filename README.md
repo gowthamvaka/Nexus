@@ -78,9 +78,9 @@ The smoke test requires the Compose stack to be running. For browser tests, inst
 
 | Area | Location |
 | --- | --- |
-| Agent policies and negotiation | [Role 1](backend/README.md) |
-| APIs, persistence and lifecycle | [Role 2](docs/role2.md) |
-| Dashboard and benchmarks | [Role 3](docs/role3.md) |
+| Agent policies and negotiation | [Person_1](backend/README.md) |
+| APIs, persistence and lifecycle | [Person 2](docs/role2.md) |
+| Dashboard and benchmarks | [Person 3](docs/role3.md) |
 | Operations and recovery | [Operations guide](docs/operations.md) |
 | Verification and limitations | [Readiness report](docs/final-readiness.md) |
 | Manual demo verification | [Live dashboard check](docs/manual-demo-check.md) |
