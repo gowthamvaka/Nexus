@@ -1,4 +1,4 @@
-# Role 3 · Dashboard and benchmark
+# Person 3 · Dashboard and benchmark
 
 Open [the local dashboard](http://127.0.0.1:8000/) after starting Compose. Enter the OPERATOR_TOKEN value from the root .env, excluding the equals sign. The dashboard keeps it in memory for the current page. Reloading prompts for it again. The current run ID is kept in session storage. Select a saved run from the name menu or create a fresh one.
 
