@@ -1,0 +1,20 @@
+name: Role 1 checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: ruff check backend
+      - run: ruff format --check backend
+      - run: python -m pytest backend/tests -q
+      - run: python -m backend.demo
