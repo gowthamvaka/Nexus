@@ -1,4 +1,4 @@
-# Role 2 integration contract
+# Person 2 integration contract
 
 ## Runtime
 
