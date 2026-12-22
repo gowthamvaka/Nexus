@@ -1,0 +1,47 @@
+name: supplychain-nexus
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: nexus-backend:local
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run backend.bootstrap}
+      APP_PASSWORD: ${APP_PASSWORD:?run backend.bootstrap}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/01-role.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "nexus"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MIGRATION_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db/nexus
+    command: ["alembic","-c","backend/alembic.ini","upgrade","head"]
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://nexus_app:${APP_PASSWORD}@db/nexus
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?run backend.bootstrap}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD","python","-c","import os,urllib.request as u; u.urlopen(u.Request('http://localhost:8000/api/v1/health',headers={'Authorization':'Bearer '+os.environ['OPERATOR_TOKEN']}),timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  pgdata:
+
