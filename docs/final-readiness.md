@@ -1,10 +1,5 @@
 # Final local readiness assessment
 
-## Decision
-
-**GO for trusted local simulation with synthetic data. NO-GO for shared production.**
-Public deployment, independent security assessment and operational approval
-remain unverified.
 
 ## Verification evidence
 
@@ -58,8 +53,8 @@ were isolated from the existing local project.
 
 The [improvement audit](improvement-audit.md) maps the original 49 findings to
 implementation and remaining controls. [Role 1](../backend/README.md) covers
-agent policies and allocation, [Role 2](role2.md) covers persistence and APIs,
-and [Role 3](role3.md) covers the client and evaluation. The
+agent policies and allocation, [Person 2](role2.md) covers persistence and APIs,
+and [Person 3](role3.md) covers the client and evaluation. The
 [completion tracker](goal-traceability.md) records full-objective evidence and open work.
 The original design PDFs were not available in the workspace for a fresh review.
 The historical acceptance matrix in [production-readiness.md](production-readiness.md)
