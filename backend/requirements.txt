@@ -9,5 +9,5 @@ websockets==15.0.1
 ortools==9.15.6755
 protobuf>=6.33.5,<7
 opentelemetry-sdk==1.45.2
-opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
 
