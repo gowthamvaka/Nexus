@@ -1,0 +1,45 @@
+groups:
+  - name: nexus
+    rules:
+      - alert: NexusHttpErrors
+        expr: sum(rate(nexus_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(nexus_http_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Nexus HTTP error rate exceeds five percent
+      - alert: NexusSlowRequests
+        expr: histogram_quantile(0.95, sum by (le) (rate(nexus_http_duration_seconds_bucket[5m]))) > 3
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Nexus HTTP p95 exceeds three seconds
+      - alert: NexusMetricsUnavailable
+        expr: up{job="nexus"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Nexus metrics endpoint is unavailable
+      - alert: NexusRunLockSlow
+        expr: rate(nexus_run_lock_seconds_sum[5m]) / clamp_min(rate(nexus_run_lock_seconds_count[5m]), 0.001) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Nexus run row lock acquisition is slow
+      - alert: NexusBackupUnhealthy
+        expr: nexus_backup_healthy == 0 or time() - nexus_backup_check_timestamp_seconds > 900
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Nexus encrypted backup is stale or its health check stopped
+      - alert: NexusBackupMetricsMissing
+        expr: absent(nexus_backup_check_timestamp_seconds)
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: Nexus backup monitoring is missing

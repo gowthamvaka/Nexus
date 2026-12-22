@@ -103,6 +103,32 @@ def test_request_and_rollback():
     assert t.confirm_bundle(False).state == State.EXPIRED
 
 
+def test_termination_reasons_distinguish_limits_and_timeouts():
+    t = chips()
+    t.advance(20, 1)
+    assert t.termination_reason == "TIMEOUT"
+    stale = chips()
+    stale.advance(1, 2)
+    assert stale.termination_reason == "STALE_VERSION"
+    failed = chips()
+    failed.run(lambda _: False)
+    assert failed.termination_reason == "RESERVATION_FAILED"
+    committed = chips()
+    committed.run(hold)
+    committed.confirm_bundle(True)
+    assert committed.termination_reason == "COMMITTED"
+
+
+def test_round_limit_has_its_own_reason():
+    t = chips()
+    terms = Terms(180, 5560, 1)
+    while t.active:
+        kind = Kind.OFFER if not t.history else Kind.COUNTER
+        t.submit(t._message(kind, terms), 0, hold)
+    assert t.status == "REJECTED"
+    assert t.termination_reason == "ROUND_LIMIT"
+
+
 def test_constraints():
     p = Policy(False, 100, 200, 1, 100, 1, 6, (0.7, 0.2, 0.1))
     assert (

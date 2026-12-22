@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish Nexus backup freshness metrics
+RequiresMountsFor=/srv/nexus-backups
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/nexus
+EnvironmentFile=/etc/nexus/backup.env
+ExecStart=/usr/bin/python3 ops/backup_health.py ${NEXUS_BACKUP_DIR} --max-age-hours ${NEXUS_BACKUP_MAX_AGE_HOURS} --prometheus-file ${NEXUS_BACKUP_METRICS_FILE}

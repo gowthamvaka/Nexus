@@ -33,7 +33,7 @@ erDiagram
 
 The planner stages Role 1 agreements in memory. The writer allocates each procurement contract across order legs, locks buckets in resource order and verifies held + committed + consumed ≤ capacity. Factory slots use production day. Carrier slots use dispatch day. A failed hold aborts the transaction, including provisional acceptance records. Successful rounds publish all events after commit. Planned lots are rebuilt together on a shock to preserve shared constraints. Eligible prices and existing contract quantities can be reused without new negotiations. Dispatched quantities remain consumed. A cut below consumed stock returns 409. Failed cost amendments roll back with the original agreement still in force.
 
-Historical allocations expose the original shipment snapshot and the current lifecycle status of that version's reservations. Without a version the endpoint returns current shipment states, including frozen shipments from earlier versions. Metrics count fulfilled demand up to each retailer's requested quantity. A reduction after dispatch can leave a physically larger shipped quantity. Fallback records describe observed alternate sources, splits, late arrivals, partial fills and unmet demand.
+Historical allocations expose the original shipment and reservation states. Without a version the endpoint returns current shipment and reservation states, including frozen shipments from earlier versions. Metrics count fulfilled demand up to each retailer's requested quantity. A reduction after dispatch can leave a physically larger shipped quantity. Fallback records describe rejected negotiation attempts, while route features describe alternate sources, splits, late arrivals, partial fills and unmet demand.
 
 ## Operator API
 
@@ -54,16 +54,45 @@ All business endpoints under /api/v1 require Authorization with a Bearer token. 
 | POST /runs/{id}/disruptions | Idempotency-Key header, type, target, new_value and expected_version. Returns 202 with ID and version |
 | GET /runs/{id}/disruptions/{did}/chain | Flat ordered event tree linked through cause_seq |
 | GET /runs/{id}/metrics | Optional version, demand, filled units, fallback data and message counts |
-| POST /runs/{id}/baseline | Optional version. Inject the Role 3 solver through create_app(solver=callable). Returns 501 while absent |
+| GET /runs | List saved run IDs, names, versions, status, tick and seed |
+| GET /audit | Administrators and auditors can read immutable account and successful command attribution. Use `after` for the last audit ID and `limit` for pagination |
+| POST /runs/{id}/baseline | Optional version. Solve with OR-Tools and return the cached benchmark for the same input hash on retries |
 | GET /runs/{id}/comparison | Only returns a baseline with the same version and input hash. Returns 404 before calculation |
 
 Use SUPPLY or SUPPLY_CUT with S1/CHIP, S2/CHIP or S2/CASING. DEMAND accepts R1 or R2. CAPACITY accepts M1, L1 or L2. COST accepts component suppliers with product, M1 assembly or L1/L2 transport. Values are absolute. Retrying an identical request with the same key returns the original ID. A different body with the same key or a stale version returns 409.
+
+Successful commands record the authenticated operator and command scope in the
+same transaction as their receipt. Retries do not create duplicate audit entries.
+Failed commands leave no successful-command audit entry. Account changes are
+recorded separately without credentials.
+
+Receipts belong to the operator who submitted the command. Another operator
+cannot replay or retrieve them. Receipts created before migration 013 have no
+verified owner and cannot be replayed or retrieved. Check the current run state
+before submitting a new command with a fresh key after an upgrade.
 
 The WebSocket path is /ws/runs/{id}?after_seq=N. Send the HTTP Bearer header or use the browser subprotocols ["nexus", token]. Keep credentials out of the URL. A reconnect uses the last processed sequence. The server reads up to 100 committed events per batch and polls every 250 ms when idle. Deduplicate by run_id and seq. On a different frontend port use a same-origin development proxy for /api and /ws.
 
 ## Privacy and handoff
 
-The runtime account cannot bypass PostgreSQL row-level security. A transaction-local agent ID gates private policies and decision rows. The privileged orchestrator reads scenario inputs and passes one policy to each agent. This assumes trusted Python code in one process. Do not give agents SQL access. Raw configs, input snapshots, true costs and utilities stay off public endpoints. Only the trusted Role 3 solver receives the versioned input object including frozen shipments. Its output must be a JSON object safe for the operator. Benchmark scoring, full comparative analytics and browser testing remain Role 3 work.
+## Acceptance and historical plans
+
+The planner prepares terms without accepting them. Within the run transaction,
+the writer validates the agreement and holds resource quantities, checks that
+each agreement is covered, records acceptance, then commits the bundle.
+Any failed hold rolls back the round.
+
+An explicit `version` on the allocations endpoint returns the stored plan
+projection, including reservation states at approval. The endpoint also
+returns `agreement_plan_states`. Negotiations expose
+`current_agreement_status` and `plan_status` separately. Without a version,
+allocations show current shipment and reservation states.
+
+The migration marks older projections as `reconstructed` because their
+original reservation states were not captured. New projections are stored
+immutably when the plan is approved.
+
+The runtime account cannot bypass PostgreSQL row-level security. A transaction-local agent ID gates private policies and decision rows. The privileged orchestrator reads scenario inputs and passes one policy to each agent. This assumes trusted Python code in one process. Do not give agents SQL access. Raw configs, input snapshots and utilities stay off public endpoints. The trusted Role 3 solver receives versioned inputs including frozen shipments. Cost aggregates are operator-only and may reveal unit costs in simple scenarios.
 
 Tests cover real database rollback, concurrent stock requests, retry behavior, privacy, message history, ordered replay, stale requests, all shock classes, protected shipments and native loopback traffic. Run the commands in the root README. Before upgrading a persistent database, back it up and test migrations on a copy. Downgrading the initial revision drops simulation data.
 

@@ -31,6 +31,11 @@ class Scenario(Model):
     express_cost: Amount = 700
     assembly: Amount = 2000
     late: Amount = 600
+    procurement_budget: Annotated[int, Field(strict=True, ge=0, le=10**15)] | None = (
+        None
+    )
+    retailer1_budget: Annotated[int, Field(strict=True, ge=0, le=10**15)] | None = None
+    retailer2_budget: Annotated[int, Field(strict=True, ge=0, le=10**15)] | None = None
 
 
 class RunRequest(Model):
@@ -74,3 +79,7 @@ class Disruption(Model):
         ):
             raise ValueError("unsupported target")
         return self
+
+
+class DisruptionBatch(Model):
+    changes: Annotated[list[Disruption], Field(min_length=1, max_length=20)]

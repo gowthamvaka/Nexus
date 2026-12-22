@@ -6,11 +6,15 @@ x-backend: &backend
   image: nexus-backend:local
 services:
   db:
-    image: postgres:18
+    image: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+    mem_limit: ${NEXUS_DB_MEMORY_LIMIT:-2g}
+    cpus: ${NEXUS_DB_CPUS:-2}
+    restart: unless-stopped
+    stop_grace_period: 30s
     environment:
       POSTGRES_DB: nexus
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run backend.bootstrap}
-      APP_PASSWORD: ${APP_PASSWORD:?run backend.bootstrap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      APP_PASSWORD: ${APP_PASSWORD:-}
     volumes:
       - pgdata:/var/lib/postgresql
       - ./backend/init.sql:/docker-entrypoint-initdb.d/01-role.sql:ro
@@ -29,16 +33,26 @@ services:
     command: ["alembic","-c","backend/alembic.ini","upgrade","head"]
   api:
     <<: *backend
+    mem_limit: ${NEXUS_API_MEMORY_LIMIT:-2g}
+    cpus: ${NEXUS_API_CPUS:-2}
+    restart: unless-stopped
+    stop_grace_period: 30s
     depends_on:
       migrate:
         condition: service_completed_successfully
     environment:
       DATABASE_URL: postgresql://nexus_app:${APP_PASSWORD}@db/nexus
-      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?run backend.bootstrap}
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:-}
+      NEXUS_TRACE_SAMPLE_RATIO: ${NEXUS_TRACE_SAMPLE_RATIO:-1}
+      NEXUS_ALLOWED_ORIGINS: ${NEXUS_ALLOWED_ORIGINS:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      NEXUS_REQUESTS_PER_MINUTE: ${NEXUS_REQUESTS_PER_MINUTE:-600}
+      NEXUS_WRITES_PER_MINUTE: ${NEXUS_WRITES_PER_MINUTE:-120}
+      NEXUS_CONNECTIONS_PER_MINUTE: ${NEXUS_CONNECTIONS_PER_MINUTE:-30}
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
-      test: ["CMD","python","-c","import os,urllib.request as u; u.urlopen(u.Request('http://localhost:8000/api/v1/health',headers={'Authorization':'Bearer '+os.environ['OPERATOR_TOKEN']}),timeout=3)"]
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8000/ready',timeout=3)"]
       interval: 10s
       timeout: 5s
       retries: 5

@@ -1,0 +1,64 @@
+name: Promote release
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [staging, production]
+        required: true
+      image:
+        description: "Full ghcr.io repository reference with sha256 digest"
+        required: true
+        type: string
+      release_tag:
+        description: "Signed release tag, for example v1.2.3"
+        required: true
+        type: string
+      allow_schema_change:
+        description: "Permit a reviewed schema change that may prevent image rollback"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  packages: read
+  attestations: read
+jobs:
+  deploy:
+    environment: ${{ inputs.environment }}
+    concurrency:
+      group: nexus-deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy immutable image
+        env:
+          IMAGE: ${{ inputs.image }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ALLOW_SCHEMA_CHANGE: ${{ inputs.allow_schema_change }}
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          prefix="ghcr.io/${GITHUB_REPOSITORY,,}@sha256:"
+          [[ "$IMAGE" == "$prefix"* && "${IMAGE#"$prefix"}" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          gh attestation verify "oci://$IMAGE" --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release-image.yml" \
+            --source-ref "refs/tags/$RELEASE_TAG" --deny-self-hosted-runners
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9.-]+$ && "$DEPLOY_USER" =~ ^[a-zA-Z0-9_-]+$ ]]
+          [[ "$DEPLOY_DIR" =~ ^/[a-zA-Z0-9_/-]+$ ]]
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+          chmod 600 "$dir/key" "$dir/known_hosts"
+          schema_flag=""
+          if [[ "$ALLOW_SCHEMA_CHANGE" == "true" ]]; then schema_flag="--allow-schema-change"; fi
+          ssh -i "$dir/key" -o UserKnownHostsFile="$dir/known_hosts" -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd '$DEPLOY_DIR' && python3 ops/deploy.py --image '$IMAGE' $schema_flag"

@@ -3,6 +3,7 @@
 import socket
 import threading
 import time
+from uuid import uuid4
 
 import httpx
 import uvicorn
@@ -38,16 +39,20 @@ def test_loopback(service):
                 trust_env=False,
             ) as api:
                 scenario = api.get("scenarios").json()[0]
-                rid = api.post("runs", json={"scenario_id": scenario["id"]}).json()[
-                    "id"
-                ]
+                rid = api.post(
+                    "runs",
+                    headers={"Idempotency-Key": uuid4().hex},
+                    json={"scenario_id": scenario["id"]},
+                ).json()["id"]
                 with connect(
                     f"ws://{base}/ws/runs/{rid}",
                     subprotocols=["nexus", token],
                     proxy=None,
                 ) as ws:
                     assert "run.created" in ws.recv(timeout=3)
-                    api.post(f"runs/{rid}/start").raise_for_status()
+                    api.post(
+                        f"runs/{rid}/start", headers={"Idempotency-Key": uuid4().hex}
+                    ).raise_for_status()
                     assert "run.negotiating" in ws.recv(timeout=3)
         finally:
             server.should_exit = True

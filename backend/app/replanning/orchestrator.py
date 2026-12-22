@@ -1,4 +1,8 @@
-"""Coordinate replacement negotiations without owning database transactions."""
+"""Reference implementation for the standalone Role 1 demo and its tests.
+
+The application uses simulation.planner.Planner and simulation.engine.rebuild.
+Both use the allocation policy in replanning.__init__.
+"""
 
 from dataclasses import dataclass, replace
 from typing import Callable

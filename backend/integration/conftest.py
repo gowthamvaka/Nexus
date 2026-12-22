@@ -1,5 +1,7 @@
 import os
 import secrets
+from unittest.mock import patch
+from uuid import uuid4
 import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
@@ -7,6 +9,13 @@ from fastapi.testclient import TestClient
 from alembic.config import Config
 from alembic import command
 from backend.app.main import create_app
+
+
+class CommandClient(TestClient):
+    def post(self, *args, **kwargs):
+        headers = dict(kwargs.pop("headers", {}) or {})
+        headers.setdefault("Idempotency-Key", uuid4().hex)
+        return super().post(*args, headers=headers, **kwargs)
 
 
 @pytest.fixture(scope="session")
@@ -28,10 +37,18 @@ def service():
     command.upgrade(Config("backend/alembic.ini"), "head")
     runtime = make_url(url).set(username="nexus_app", password=password)
     token = secrets.token_hex(32)
-    with TestClient(
-        create_app(runtime, token), headers={"Authorization": "Bearer " + token}
-    ) as client:
-        yield client
+    with patch.dict(
+        os.environ,
+        {
+            "NEXUS_REQUESTS_PER_MINUTE": "10000",
+            "NEXUS_WRITES_PER_MINUTE": "10000",
+            "NEXUS_CONNECTIONS_PER_MINUTE": "10000",
+        },
+    ):
+        with CommandClient(
+            create_app(runtime, token), headers={"Authorization": "Bearer " + token}
+        ) as client:
+            yield client
     admin.dispose()
 
 

@@ -1,0 +1,10 @@
+[Unit]
+Description=Nexus encrypted database backup
+RequiresMountsFor=/srv/nexus-backups
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/nexus
+EnvironmentFile=/etc/nexus/backup.env
+ExecStart=/usr/bin/python3 ops/database.py backup ${NEXUS_BACKUP_DIR} --recipient ${NEXUS_BACKUP_RECIPIENT}
+TimeoutStartSec=2h

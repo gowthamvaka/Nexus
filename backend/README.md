@@ -34,5 +34,5 @@ The demo runs T1, then loads the design's initial committed allocation as a fixt
 - Infeasible terms return None. Unreachable aspiration is clipped to the price range. Price offers use integer minor units with directional rounding. S1 prefers later delivery. Buyer utility retains original demand bounds during discounts, while the seller fixes the revised quantity.
 - Whole floors are awarded by priority, latest day and order ID. Skip an unaffordable floor. Redistribute capped shares with exact rational arithmetic and largest remainders.
 - test_role1.py covers message validity, isolation, replay, hard limits, shocks, fallback and 1,000 seeded bargains. test_regression.py checks recovery prices, failed amendments, frozen shipments, policy sensitivity and 1,000 generated allocation cases.
-- Full AT-01 through AT-16 acceptance requires the other roles. This suite covers the in-process contracts. PostgreSQL isolation, concurrency, persistent event chains, the complete initial T2–T6 simulation, benchmark and browser flow remain integration work.
+- This suite covers the in-process contracts. See the root README and docs/role3.md for database integration, complete initial negotiations, benchmark and browser tests.
 

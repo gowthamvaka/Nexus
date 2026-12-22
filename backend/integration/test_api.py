@@ -41,7 +41,14 @@ def test_demo(service, run):
     assert {
         t["unit_price"] for t in service.get(run + "/negotiations?version=2").json()
     } == {5795, 978, 19493, 18595}
-    assert service.post(run + "/baseline").status_code == 501
+    baseline = service.post(run + "/baseline").json()
+    assert baseline["result"]["allocations"] == {"R1": 55, "R2": 25}
+    assert baseline["input_hash"] == service.get(run + "/metrics").json()["input_hash"]
+    comparison = service.get(run + "/comparison").json()
+    assert comparison["negotiated"]["resource_cost"] == 1071000
+    assert comparison["baseline"]["resource_cost"] == 1072750
+    assert comparison["negotiated"]["margin"] == 179460
+    assert service.get(run + "/metrics?version=1").json()["margin"] == 467930
     with service.websocket_connect(
         run.replace("/api/v1", "/ws") + "?after_seq=1"
     ) as ws:
@@ -79,3 +86,19 @@ def test_privacy_and_audit(service, run):
     for table in ("messages", "events"):
         with pytest.raises(DBAPIError), engine.begin() as conn:
             conn.exec_driver_sql(f"delete from {table} where false")
+
+
+def test_run_pagination_and_selected_run_label(service, run):
+    scenario = service.post(
+        "/api/v1/scenarios", json={"name": "Pagination " + run.split("/")[-1]}
+    ).json()
+    assert (
+        service.post("/api/v1/runs", json={"scenario_id": scenario["id"]}).status_code
+        == 201
+    )
+    first = service.get("/api/v1/runs?limit=1").json()
+    second = service.get("/api/v1/runs?limit=1&cursor=1").json()
+    assert first and second and first[0]["id"] != second[0]["id"]
+    selected = service.get(run).json()
+    assert selected["name"]
+    assert isinstance(selected["seq"], int)

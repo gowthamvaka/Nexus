@@ -1,0 +1,59 @@
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: !reset null
+      APP_PASSWORD: !reset null
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      APP_PASSWORD_FILE: /run/secrets/app_password
+    secrets:
+      - postgres_password
+      - app_password
+    volumes: !override
+      - pgdata:/var/lib/postgresql
+      - ./ops/init-role.sh:/docker-entrypoint-initdb.d/01-role.sh:ro
+      - ./backend/init.sql:/opt/nexus/init.sql:ro
+  api:
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    build: !reset null
+    image: ${NEXUS_IMAGE:?set immutable image digest}
+    environment:
+      DATABASE_URL: !reset null
+      OPERATOR_TOKEN: !reset null
+      DATABASE_URL_FILE: /run/secrets/database_url
+      NEXUS_ALLOW_OPERATOR_TOKEN: "false"
+      NEXUS_REQUIRE_TLS: "true"
+      NEXUS_DISABLE_DOCS: "true"
+      FORWARDED_ALLOW_IPS: ${TRUSTED_PROXY_IPS:?set trusted proxy addresses}
+    secrets:
+      - database_url
+  migrate:
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    build: !reset null
+    image: ${NEXUS_IMAGE:?set immutable image digest}
+    environment:
+      MIGRATION_URL: !reset null
+      MIGRATION_URL_FILE: /run/secrets/migration_url
+    secrets:
+      - migration_url
+
+secrets:
+  postgres_password:
+    file: ${NEXUS_SECRET_DIR:?set protected secret directory}/postgres_password
+  app_password:
+    file: ${NEXUS_SECRET_DIR:?set protected secret directory}/app_password
+  database_url:
+    file: ${NEXUS_SECRET_DIR:?set protected secret directory}/database_url
+  migration_url:
+    file: ${NEXUS_SECRET_DIR:?set protected secret directory}/migration_url

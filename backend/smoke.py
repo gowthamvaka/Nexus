@@ -17,6 +17,12 @@ def main(url="http://127.0.0.1:8000/api/v1/", token=None):
             if "=" in line
         )["OPERATOR_TOKEN"]
     with httpx.Client(base_url=url, timeout=15, trust_env=False) as api:
+
+        def add_command_key(request):
+            if request.method == "POST" and "Idempotency-Key" not in request.headers:
+                request.headers["Idempotency-Key"] = uuid4().hex
+
+        api.event_hooks["request"].append(add_command_key)
         if api.get("health").status_code != 401:
             raise RuntimeError("unexpected unauthenticated health response")
         api.headers["Authorization"] = "Bearer " + token

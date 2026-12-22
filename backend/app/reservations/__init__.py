@@ -18,6 +18,33 @@ def capacity(db: Store, limits):
             raise Conflict("capacity below protected allocations")
 
 
+def check_transport(db, bundle, shipment, resource, agreement, qty):
+    """The caller has locked this run's dated carrier bucket via UPDATE."""
+    covered = db.query(
+        """
+        select d.quantity >= :qty + (
+            select coalesce(sum(r.qty),0) from reservations r
+            where r.agreement_id=a.id and r.resource=:resource
+            and r.status in ('HELD','COMMITTED','CONSUMED')
+        )
+        from shipments s
+        join agreement_dispatches d on d.dispatch_day=s.dispatch_day and d.arrive_day=s.arrive_day
+        join agreements a on a.id=d.agreement_id
+        join negotiations n on n.id=a.negotiation_id
+        where s.id=:shipment and s.bundle_id=:bundle and s.status='PLANNED'
+          and n.run_id=:run and n.seller=s.carrier and :resource=s.carrier||'/'||s.dispatch_day
+          and a.id=:agreement and a.status in ('VALIDATED','COMMITTED') and not d.reconstructed
+    """,
+        bundle=bundle,
+        shipment=shipment,
+        resource=resource,
+        agreement=agreement,
+        qty=qty,
+    ).scalar()
+    if not covered:
+        raise Conflict("transport schedule does not cover this dispatch")
+
+
 def hold(db: Store, bundle, legs, expires, shipment=None):
     natural(expires)
     with db.conn.begin_nested():
@@ -35,6 +62,8 @@ def hold(db: Store, bundle, legs, expires, shipment=None):
                 qty=qty,
             ).rowcount:
                 raise Conflict("insufficient capacity")
+            if resource.startswith("L"):
+                check_transport(db, bundle, shipment, resource, agreement, qty)
             db.query(
                 """insert into reservations(run_id,bundle_id,resource,qty,agreement_id,status,expires_tick,shipment_id)
             values(:run,:bundle,:key,:qty,:agreement,'HELD',:expires,:shipment)""",
@@ -68,6 +97,19 @@ def transition(db, bundle, source, target, tick=0):
         )
         if not rows:
             raise Conflict("no matching reservations")
+        if (
+            target == "COMMITTED"
+            and db.query(
+                """
+            select 1 from shipments s where s.bundle_id=:bundle and s.status='PLANNED'
+            and s.qty != (select coalesce(sum(r.qty),0) from reservations r
+               where r.shipment_id=s.id and r.bundle_id=s.bundle_id and r.status='HELD'
+               and r.resource=s.carrier||'/'||s.dispatch_day) limit 1
+        """,
+                bundle=bundle,
+            ).scalar()
+        ):
+            raise Conflict("shipment quantity does not match carrier holds")
         for r in rows:
             if target == "COMMITTED" and r["expires_tick"] <= tick:
                 raise Conflict("expired hold")

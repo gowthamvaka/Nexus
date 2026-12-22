@@ -1,10 +1,18 @@
 """Policies receive only their own limits and the public terms."""
 
 from dataclasses import dataclass, field, replace
-from math import isfinite, ceil, floor
+from math import isfinite
 from typing import Optional
 
-from ..domain import Terms, Kind, Bucket, Order, natural
+from ..domain import (
+    Terms,
+    Kind,
+    Bucket,
+    Order,
+    natural,
+    quote_minor_units,
+    markup_minor_units,
+)
 
 
 @dataclass(frozen=True, repr=False)
@@ -94,6 +102,21 @@ class Agent:
             return None
         return self._nonprice(q, day) + p.weights[0] * score(price, p.limit, p.target)
 
+    def constraint_reason(self, terms):
+        """Return a reason code without disclosing private limits or balances."""
+        if terms is None:
+            return "NO_FEASIBLE_TERMS"
+        p = self.policy
+        if not p.minimum <= terms.quantity <= p.maximum:
+            return "QUANTITY_RANGE"
+        if not p.earliest <= terms.day <= p.latest:
+            return "DELIVERY_WINDOW"
+        if terms.price > p.limit if p.buying else terms.price < p.limit:
+            return "PRICE_LIMIT"
+        if self.budget is not None and terms.quantity * terms.price > self.budget:
+            return "BUDGET_LIMIT"
+        return "TERMS_FEASIBLE"
+
     def _nonprice(self, q, day):
         p = self.policy
         worst, best = (
@@ -112,7 +135,7 @@ class Agent:
             day = max(p.earliest, min(p.latest, incoming.day))
         required = (p.aspiration(turn, turns) - self._nonprice(q, day)) / p.weights[0]
         raw = p.limit + (p.target - p.limit) * max(0, min(1, required))
-        price = floor(round(raw, 8)) if p.buying else ceil(round(raw, 8))
+        price = quote_minor_units(raw, p.buying)
         if self.budget is not None:
             price = min(price, self.budget // q)
         if previous:
@@ -161,7 +184,7 @@ class Manufacturer(Agent):
         natural(landed_cost, available)
         if self.policy.buying:
             raise ValueError("requires selling policy")
-        limit = max(self.policy.limit, (105 * landed_cost + 99) // 100)
+        limit = max(self.policy.limit, markup_minor_units(landed_cost, 105))
         return replace(
             self,
             policy=replace(
@@ -189,6 +212,7 @@ class Retailer(Agent):
                 p,
                 minimum=max(order.floor, p.minimum),
                 maximum=min(order.quantity, p.maximum),
+                earliest=max(p.earliest, order.earliest),
                 latest=min(p.latest, order.latest),
             ),
         )

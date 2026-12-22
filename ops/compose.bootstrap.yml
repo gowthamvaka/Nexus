@@ -1,0 +1,11 @@
+# Use only on an isolated host while provisioning the first administrator.
+services:
+  api:
+    environment:
+      NEXUS_ALLOW_OPERATOR_TOKEN: "true"
+      OPERATOR_TOKEN_FILE: /run/secrets/operator_token
+    secrets:
+      - operator_token
+secrets:
+  operator_token:
+    file: ${NEXUS_SECRET_DIR:?set protected secret directory}/operator_token

@@ -6,4 +6,12 @@ backend/integration
 backend/tests
 backend/**/.env
 backend/**/.venv
+!frontend
+!frontend/**
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+frontend/.env*
+backend/static
 

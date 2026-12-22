@@ -1,0 +1,36 @@
+# Optional public TLS edge. Set NEXUS_DOMAIN, NEXUS_CADDY_IMAGE and
+# NEXUS_EDGE_SUBNET before use. Select an unused subnet for the host.
+services:
+  api:
+    ports: !reset []
+    networks:
+      default: {}
+      edge: {}
+    environment:
+      FORWARDED_ALLOW_IPS: ${NEXUS_EDGE_PROXY_IP:?set the edge proxy IP}
+  edge:
+    image: ${NEXUS_CADDY_IMAGE:?set a pinned Caddy image digest}
+    restart: unless-stopped
+    environment:
+      NEXUS_DOMAIN: ${NEXUS_DOMAIN:?set the public DNS name}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      edge:
+        ipv4_address: ${NEXUS_EDGE_PROXY_IP:?set the edge proxy IP}
+    depends_on:
+      api:
+        condition: service_healthy
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: ${NEXUS_EDGE_SUBNET:?set an unused private subnet}
+volumes:
+  caddy_data:
+  caddy_config:

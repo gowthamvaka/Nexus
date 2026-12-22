@@ -1,0 +1,2942 @@
+{
+  "seed": 42,
+  "trials": [
+    {
+      "seed": 42,
+      "negotiated": {
+        "allocations": {
+          "R1": 38,
+          "R2": 27
+        },
+        "demand": 110,
+        "filled": 65,
+        "fulfilment": 0.5909090909090909,
+        "fairness": 0.9937123059155654,
+        "resource_cost": 854350,
+        "costs": {
+          "chips": 557200,
+          "casings": 143000,
+          "assembly": 130000,
+          "transport": 24150,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 141,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 40,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 65,
+        "fulfilment": 0.5909090909090909,
+        "fairness": 0.9799999999999998,
+        "resource_cost": 855050,
+        "costs": {
+          "chips": 557200,
+          "casings": 143000,
+          "assembly": 130000,
+          "transport": 24850,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 145,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 34,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 6,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 43,
+      "negotiated": {
+        "allocations": {
+          "R1": 43,
+          "R2": 29
+        },
+        "demand": 110,
+        "filled": 72,
+        "fulfilment": 0.6545454545454545,
+        "fairness": 0.9890132155135227,
+        "resource_cost": 967850,
+        "costs": {
+          "chips": 633600,
+          "casings": 158400,
+          "assembly": 144000,
+          "transport": 31850,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 158,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 47,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 72,
+        "fulfilment": 0.6545454545454545,
+        "fairness": 0.9535220328079766,
+        "resource_cost": 969250,
+        "costs": {
+          "chips": 633600,
+          "casings": 158400,
+          "assembly": 144000,
+          "transport": 33250,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 166,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 24,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 23,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 44,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1428900,
+        "costs": {
+          "chips": 925600,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 41300,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1426100,
+        "costs": {
+          "chips": 925600,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 38500,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 60,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 12,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 38,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 45,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1458900,
+        "costs": {
+          "chips": 947200,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 49700,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1458900,
+        "costs": {
+          "chips": 947200,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 49700,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 46,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 8,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 6,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 32,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 18,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 46,
+      "negotiated": {
+        "allocations": {
+          "R1": 53,
+          "R2": 31
+        },
+        "demand": 110,
+        "filled": 84,
+        "fulfilment": 0.7636363636363637,
+        "fairness": 0.9702302019633472,
+        "resource_cost": 1128600,
+        "costs": {
+          "chips": 738000,
+          "casings": 184800,
+          "assembly": 168000,
+          "transport": 37800,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 190,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 59,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 84,
+        "fulfilment": 0.7636363636363637,
+        "fairness": 0.9040173476375258,
+        "resource_cost": 1130700,
+        "costs": {
+          "chips": 738000,
+          "casings": 184800,
+          "assembly": 168000,
+          "transport": 39900,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 202,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 29,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 30,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 47,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 39
+        },
+        "demand": 110,
+        "filled": 99,
+        "fulfilment": 0.9,
+        "fairness": 0.9849539915443919,
+        "resource_cost": 1286050,
+        "costs": {
+          "chips": 832800,
+          "casings": 217800,
+          "assembly": 198000,
+          "transport": 37450,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 219,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 39
+        },
+        "demand": 110,
+        "filled": 99,
+        "fulfilment": 0.9,
+        "fairness": 0.9849539915443919,
+        "resource_cost": 1284300,
+        "costs": {
+          "chips": 832800,
+          "casings": 217800,
+          "assembly": 198000,
+          "transport": 35700,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 219,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 57,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 2,
+            "arrive_day": 3,
+            "qty": 3,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 5,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 34,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 48,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1416400,
+        "costs": {
+          "chips": 904000,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 50400,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1416400,
+        "costs": {
+          "chips": 904000,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 50400,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 38,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 22,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 30,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 8,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 12,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 49,
+      "negotiated": {
+        "allocations": {
+          "R1": 50,
+          "R2": 30
+        },
+        "demand": 110,
+        "filled": 80,
+        "fulfilment": 0.7272727272727273,
+        "fairness": 0.9741833508956796,
+        "resource_cost": 1079350,
+        "costs": {
+          "chips": 702400,
+          "casings": 176000,
+          "assembly": 160000,
+          "transport": 40950,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 180,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 55,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 80,
+        "fulfilment": 0.7272727272727273,
+        "fairness": 0.9203821656050956,
+        "resource_cost": 1081100,
+        "costs": {
+          "chips": 702400,
+          "casings": 176000,
+          "assembly": 160000,
+          "transport": 42700,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 190,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 28,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 27,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 10,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 15,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 50,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1418850,
+        "costs": {
+          "chips": 912400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 44450,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1415350,
+        "costs": {
+          "chips": 912400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 40950,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 53,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 7,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 23,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 27,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 51,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1468800,
+        "costs": {
+          "chips": 950800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 56000,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1468800,
+        "costs": {
+          "chips": 950800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 56000,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 40,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 11,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 9,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 20,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 30,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 52,
+      "negotiated": {
+        "allocations": {
+          "R1": 55,
+          "R2": 32
+        },
+        "demand": 110,
+        "filled": 87,
+        "fulfilment": 0.7909090909090909,
+        "fairness": 0.969379228191201,
+        "resource_cost": 1131800,
+        "costs": {
+          "chips": 735600,
+          "casings": 191400,
+          "assembly": 174000,
+          "transport": 30800,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 197,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 27
+        },
+        "demand": 110,
+        "filled": 87,
+        "fulfilment": 0.7909090909090909,
+        "fairness": 0.9180860947661814,
+        "resource_cost": 1133550,
+        "costs": {
+          "chips": 735600,
+          "casings": 191400,
+          "assembly": 174000,
+          "transport": 32550,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 207,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 54,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 6,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 27,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 53,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1395950,
+        "costs": {
+          "chips": 894400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 39550,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1395250,
+        "costs": {
+          "chips": 894400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 38850,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 59,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 1,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 38,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 12,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 54,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 35
+        },
+        "demand": 110,
+        "filled": 95,
+        "fulfilment": 0.8636363636363636,
+        "fairness": 0.9697986577181207,
+        "resource_cost": 1273050,
+        "costs": {
+          "chips": 829600,
+          "casings": 209000,
+          "assembly": 190000,
+          "transport": 44450,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 215,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 35
+        },
+        "demand": 110,
+        "filled": 95,
+        "fulfilment": 0.8636363636363636,
+        "fairness": 0.9697986577181207,
+        "resource_cost": 1273050,
+        "costs": {
+          "chips": 829600,
+          "casings": 209000,
+          "assembly": 190000,
+          "transport": 44450,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 215,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 37,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 23,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 26,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 9,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 55,
+      "negotiated": {
+        "allocations": {
+          "R1": 44,
+          "R2": 29
+        },
+        "demand": 110,
+        "filled": 73,
+        "fulfilment": 0.6636363636363637,
+        "fairness": 0.9865524429304997,
+        "resource_cost": 971100,
+        "costs": {
+          "chips": 634400,
+          "casings": 160600,
+          "assembly": 146000,
+          "transport": 30100,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 161,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 48,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 73,
+        "fulfilment": 0.6636363636363637,
+        "fairness": 0.949438202247191,
+        "resource_cost": 972500,
+        "costs": {
+          "chips": 634400,
+          "casings": 160600,
+          "assembly": 146000,
+          "transport": 31500,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 169,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 31,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 17,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 56,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1407150,
+        "costs": {
+          "chips": 902800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 42350,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1403300,
+        "costs": {
+          "chips": 902800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 38500,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 60,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 31,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 19,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 57,
+      "negotiated": {
+        "allocations": {
+          "R1": 48,
+          "R2": 30
+        },
+        "demand": 110,
+        "filled": 78,
+        "fulfilment": 0.7090909090909091,
+        "fairness": 0.9799999999999999,
+        "resource_cost": 1050550,
+        "costs": {
+          "chips": 687600,
+          "casings": 171600,
+          "assembly": 156000,
+          "transport": 35350,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 174,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 53,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 78,
+        "fulfilment": 0.7090909090909091,
+        "fairness": 0.9286869776220006,
+        "resource_cost": 1052300,
+        "costs": {
+          "chips": 687600,
+          "casings": 171600,
+          "assembly": 156000,
+          "transport": 37100,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 184,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 25,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 28,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 58,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1411600,
+        "costs": {
+          "chips": 899200,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 50400,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1408100,
+        "costs": {
+          "chips": 899200,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 46900,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 43,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 17,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 34,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 9,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 7,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 59,
+      "negotiated": {
+        "allocations": {
+          "R1": 52,
+          "R2": 31
+        },
+        "demand": 110,
+        "filled": 83,
+        "fulfilment": 0.7545454545454545,
+        "fairness": 0.9732083447493053,
+        "resource_cost": 1085050,
+        "costs": {
+          "chips": 706000,
+          "casings": 182600,
+          "assembly": 166000,
+          "transport": 30450,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 187,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 58,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 83,
+        "fulfilment": 0.7545454545454545,
+        "fairness": 0.908067542213884,
+        "resource_cost": 1087150,
+        "costs": {
+          "chips": 706000,
+          "casings": 182600,
+          "assembly": 166000,
+          "transport": 32550,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 199,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 48,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 10,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 60,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 47
+        },
+        "demand": 110,
+        "filled": 107,
+        "fulfilment": 0.9727272727272728,
+        "fairness": 0.9990443830961988,
+        "resource_cost": 1417950,
+        "costs": {
+          "chips": 913600,
+          "casings": 235400,
+          "assembly": 214000,
+          "transport": 54950,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 227,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 47
+        },
+        "demand": 110,
+        "filled": 107,
+        "fulfilment": 0.9727272727272728,
+        "fairness": 0.9990443830961988,
+        "resource_cost": 1417950,
+        "costs": {
+          "chips": 913600,
+          "casings": 235400,
+          "assembly": 214000,
+          "transport": 54950,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 227,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 39,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 20,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 1,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 18,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 29,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 61,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1427250,
+        "costs": {
+          "chips": 912400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 52850,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1427250,
+        "costs": {
+          "chips": 912400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 52850,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 43,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 17,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 23,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 3,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 24,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 62,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1417000,
+        "costs": {
+          "chips": 900400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 54600,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1417000,
+        "costs": {
+          "chips": 900400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 54600,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 34,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 2,
+            "arrive_day": 3,
+            "qty": 11,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 15,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 30,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 3,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 17,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 63,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1432500,
+        "costs": {
+          "chips": 920800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 49700,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1432500,
+        "costs": {
+          "chips": 920800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 49700,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 46,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 14,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 16,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 16,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 18,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 64,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1416500,
+        "costs": {
+          "chips": 916000,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 38500,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1416500,
+        "costs": {
+          "chips": 916000,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 38500,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 60,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 20,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 30,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 65,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1429800,
+        "costs": {
+          "chips": 924400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 43400,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1429800,
+        "costs": {
+          "chips": 924400,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 43400,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 48,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 2,
+            "arrive_day": 3,
+            "qty": 12,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 13,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 35,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 2,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 66,
+      "negotiated": {
+        "allocations": {
+          "R1": 48,
+          "R2": 30
+        },
+        "demand": 110,
+        "filled": 78,
+        "fulfilment": 0.7090909090909091,
+        "fairness": 0.9799999999999999,
+        "resource_cost": 1045750,
+        "costs": {
+          "chips": 682800,
+          "casings": 171600,
+          "assembly": 156000,
+          "transport": 35350,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 174,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 53,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 78,
+        "fulfilment": 0.7090909090909091,
+        "fairness": 0.9286869776220006,
+        "resource_cost": 1047500,
+        "costs": {
+          "chips": 682800,
+          "casings": 171600,
+          "assembly": 156000,
+          "transport": 37100,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 184,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 29,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 24,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 21,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 4,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 67,
+      "negotiated": {
+        "allocations": {
+          "R1": 39,
+          "R2": 27
+        },
+        "demand": 110,
+        "filled": 66,
+        "fulfilment": 0.6,
+        "fairness": 0.9915277972272789,
+        "resource_cost": 876200,
+        "costs": {
+          "chips": 572400,
+          "casings": 145200,
+          "assembly": 132000,
+          "transport": 26600,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 144,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 41,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 66,
+        "fulfilment": 0.6,
+        "fairness": 0.9765594730724526,
+        "resource_cost": 876900,
+        "costs": {
+          "chips": 572400,
+          "casings": 145200,
+          "assembly": 132000,
+          "transport": 27300,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 148,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 29,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 12,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 68,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1430300,
+        "costs": {
+          "chips": 917200,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 51100,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1430300,
+        "costs": {
+          "chips": 917200,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 51100,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 37,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 23,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 19,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 18,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 13,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 69,
+      "negotiated": {
+        "allocations": {
+          "R1": 34,
+          "R2": 26
+        },
+        "demand": 110,
+        "filled": 60,
+        "fulfilment": 0.5454545454545454,
+        "fairness": 0.9981591404312871,
+        "resource_cost": 799700,
+        "costs": {
+          "chips": 523200,
+          "casings": 132000,
+          "assembly": 120000,
+          "transport": 24500,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 128,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 35,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 60,
+        "fulfilment": 0.5454545454545454,
+        "fairness": 0.9941176470588236,
+        "resource_cost": 800050,
+        "costs": {
+          "chips": 523200,
+          "casings": 132000,
+          "assembly": 120000,
+          "transport": 24850,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 130,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 24,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 11,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 70,
+      "negotiated": {
+        "allocations": {
+          "R1": 52,
+          "R2": 31
+        },
+        "demand": 110,
+        "filled": 83,
+        "fulfilment": 0.7545454545454545,
+        "fairness": 0.9732083447493053,
+        "resource_cost": 1105200,
+        "costs": {
+          "chips": 721600,
+          "casings": 182600,
+          "assembly": 166000,
+          "transport": 35000,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 187,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 58,
+          "R2": 25
+        },
+        "demand": 110,
+        "filled": 83,
+        "fulfilment": 0.7545454545454545,
+        "fairness": 0.908067542213884,
+        "resource_cost": 1107300,
+        "costs": {
+          "chips": 721600,
+          "casings": 182600,
+          "assembly": 166000,
+          "transport": 37100,
+          "late": 0
+        },
+        "delay": 0,
+        "max_delay": 0,
+        "average_delay": 0.0,
+        "priority_units": 199,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 35,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 23,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L1",
+            "dispatch_day": 3,
+            "arrive_day": 5,
+            "qty": 25,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "seed": 71,
+      "negotiated": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1479300,
+        "costs": {
+          "chips": 938800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 66500,
+          "late": 12000
+        },
+        "delay": 20,
+        "max_delay": 1,
+        "average_delay": 0.18181818181818182,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        }
+      },
+      "baseline": {
+        "allocations": {
+          "R1": 60,
+          "R2": 50
+        },
+        "demand": 110,
+        "filled": 110,
+        "fulfilment": 1.0,
+        "fairness": 1.0,
+        "resource_cost": 1479300,
+        "costs": {
+          "chips": 938800,
+          "casings": 242000,
+          "assembly": 220000,
+          "transport": 66500,
+          "late": 12000
+        },
+        "delay": 20,
+        "max_delay": 1,
+        "average_delay": 0.18181818181818182,
+        "priority_units": 230,
+        "floor_shortfall": 0,
+        "requested": {
+          "R1": 60,
+          "R2": 50
+        },
+        "shipments": [
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L1",
+            "dispatch_day": 2,
+            "arrive_day": 4,
+            "qty": 30,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 1,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R1",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 3,
+            "arrive_day": 4,
+            "qty": 29,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S1",
+            "carrier": "L2",
+            "dispatch_day": 4,
+            "arrive_day": 5,
+            "qty": 30,
+            "status": "PLANNED"
+          },
+          {
+            "retailer": "R2",
+            "supplier": "S2",
+            "carrier": "L2",
+            "dispatch_day": 5,
+            "arrive_day": 6,
+            "qty": 20,
+            "status": "PLANNED"
+          }
+        ],
+        "status": "OPTIMAL"
+      }
+    }
+  ],
+  "summary": {
+    "negotiated": {
+      "filled": {
+        "mean": 95.33333333333333,
+        "stddev": 17.113996870657914,
+        "n": 30
+      },
+      "priority_units": {
+        "mean": 204.4,
+        "stddev": 32.41357740207027,
+        "n": 30
+      },
+      "fairness": {
+        "mean": 0.9910990468308568,
+        "stddev": 0.01140878817659775,
+        "n": 30
+      },
+      "resource_cost": {
+        "mean": 1250391.6666666667,
+        "stddev": 213193.67020127235,
+        "n": 30
+      },
+      "delay": {
+        "mean": 0.6666666666666666,
+        "stddev": 3.5901098714230026,
+        "n": 30
+      },
+      "floor_shortfall": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "n": 30
+      }
+    },
+    "baseline": {
+      "filled": {
+        "mean": 95.33333333333333,
+        "stddev": 17.113996870657914,
+        "n": 30
+      },
+      "priority_units": {
+        "mean": 207.8,
+        "stddev": 29.66636703968542,
+        "n": 30
+      },
+      "fairness": {
+        "mean": 0.974114301174191,
+        "stddev": 0.03467655145929641,
+        "n": 30
+      },
+      "resource_cost": {
+        "mean": 1250450.0,
+        "stddev": 212255.52917807974,
+        "n": 30
+      },
+      "delay": {
+        "mean": 0.6666666666666666,
+        "stddev": 3.5901098714230026,
+        "n": 30
+      },
+      "floor_shortfall": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "n": 30
+      }
+    }
+  }
+}
