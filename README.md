@@ -83,5 +83,6 @@ The smoke test requires the Compose stack to be running. For browser tests, inst
 | Dashboard and benchmarks | [Role 3](docs/role3.md) |
 | Operations and recovery | [Operations guide](docs/operations.md) |
 | Verification and limitations | [Readiness report](docs/final-readiness.md) |
+| Manual demo verification | [Live dashboard check](docs/manual-demo-check.md) |
 
 This repository is ready to explore locally with synthetic scenarios. Shared production deployment requires the additional infrastructure, security review and operational approvals listed in the readiness report.
