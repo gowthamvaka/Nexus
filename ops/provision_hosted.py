@@ -12,13 +12,21 @@ import psycopg2
 from psycopg2 import sql
 
 
+class SetupError(ValueError):
+    """Safe to display without including credentials."""
+
+
 def normalize(url):
     url = url.strip()
-    parts = urlsplit(url.replace("postgres://", "postgresql://", 1))
-    if (parts.scheme != "postgresql" or not parts.hostname or not parts.username
-            or not parts.password or not re.fullmatch(r"/[A-Za-z0-9_]+", parts.path)
-            or any(c.isspace() for c in url) or url.count("://") != 1):
-        raise ValueError("Expected a PostgreSQL connection URL")
+    try:
+        parts = urlsplit(url.replace("postgres://", "postgresql://", 1))
+        valid = (parts.scheme == "postgresql" and parts.hostname and parts.username
+                 and parts.password and re.fullmatch(r"/[A-Za-z0-9_]+", parts.path)
+                 and not any(c.isspace() for c in url) and url.count("://") == 1)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise SetupError("Copy only the External Database URL from Render, then reset NEXUS_ADMIN_URL from the clipboard.")
     query = dict(parse_qsl(parts.query))
     query.setdefault("sslmode", "require")
     return urlunsplit(parts._replace(query=urlencode(query)))
@@ -33,7 +41,7 @@ def main():
         runtime = values["DATABASE_URL"]
         password = unquote(urlsplit(runtime).password or "")
         if not password or urlsplit(runtime).hostname != urlsplit(admin).hostname:
-            raise ValueError("Existing hosted settings do not match this database")
+            raise SetupError("The existing private settings belong to a different database or are invalid.")
         parts = urlsplit(admin)
         host = parts.hostname + (f":{parts.port}" if parts.port else "")
         runtime = urlunsplit(parts._replace(netloc=f"nexus_app:{quote(password, safe='')}@{host}"))
@@ -70,6 +78,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except SetupError as exc:
+        print(f"Setup: {exc}", file=sys.stderr)
+        sys.exit(1)
     except Exception as exc:
         # Database errors may contain connection details.
         print(f"Provisioning failed ({type(exc).__name__}). Check database access and role permissions.", file=sys.stderr)
