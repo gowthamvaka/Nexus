@@ -13,13 +13,21 @@ Postgres expires after 30 days. Use synthetic scenarios only.
 4. Create a Render Web Service from this repository and the deployment branch.
    Select Docker, `backend/Dockerfile`, repository root as build context, Free.
 5. Set `DATABASE_URL` and `OPERATOR_TOKEN` from the private file. Set
-   `NEXUS_GEMINI_ENABLED=true` and `GEMINI_API_KEY` to your Google AI Studio key.
+   `NEXUS_AGENT_MODE=live` and `GEMINI_API_KEY` to your Google AI Studio key.
    Set `NEXUS_DISABLE_DOCS=true`. Keep the bootstrap token private.
 6. Set the health check path to `/ready` and deploy. Sign in with the operator
    token. Use a new run and inspect negotiations, disruptions and analytics.
-7. Gemini receives the participating agent's private policy for each decision.
-   Use synthetic data. API errors or invalid responses fall back to the policy.
-   Free quotas can be exhausted and Render may sleep while idle.
+7. Each negotiation turn asks Gemini to choose an offer, counteroffer, acceptance
+   or rejection using the participant's goal, constraints and public history.
+   The application validates terms and reserves resources before commitment.
+   Live failures return HTTP 503 and roll back the command. They never silently
+   switch to policy decisions. Use synthetic data. Free quotas can be exhausted
+   and Render may sleep while idle.
+
+`NEXUS_AGENT_MODE=policy` explicitly enables the deterministic offline mode for
+automated tests and local demonstrations. Live is the default. Model requests run
+synchronously during a simulation command, so a run can take longer and incur
+multiple API calls. This is turn-based live inference, not a background service.
 
 Never commit API keys or database URLs. For wider access provision named
 operators and disable the bootstrap token after initial setup. See

@@ -30,7 +30,7 @@ def database(url):
             )
         ):
             raise RuntimeError("Use the restricted nexus_app account")
-        if conn.scalar(text("select version_num from alembic_version")) != "013":
+        if conn.scalar(text("select version_num from alembic_version")) != "014":
             raise RuntimeError("Check migrations")
         mismatch = conn.scalar(
             text("""

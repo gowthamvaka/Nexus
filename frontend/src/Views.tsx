@@ -405,7 +405,32 @@ function Conversation({ api, t }: { api: Api; t: Thread }) {
                 <td>{r.sender}</td>
                 <td>{r.type.toLowerCase()}</td>
                 <td>
-                  {r.reason_code?.replace(/^GEMINI_/, "").toLowerCase().replaceAll("_", " ") ?? "—"}
+                  {r.decision?.source === "LEGACY_UNKNOWN" ? (
+                    <>
+                      <strong>Legacy · source unrecorded</strong>
+                      <div>{r.reason_code?.replaceAll("_", " ").toLowerCase() ?? "—"}</div>
+                    </>
+                  ) : r.decision ? (
+                    <>
+                      <strong>
+                        {r.decision.source} · Round {r.decision.round}
+                      </strong>
+                      <div>
+                        {r.decision.explanation}
+                        {r.decision.context?.explanation_source ===
+                          "MODEL_CATEGORY" && " (category summary)"}
+                      </div>
+                      <small>
+                        {r.decision.model} · {r.decision.prompt_version} ·{" "}
+                        {r.decision.validation}
+                      </small>
+                    </>
+                  ) : (
+                    (r.reason_code
+                      ?.replace(/^GEMINI_/, "")
+                      .toLowerCase()
+                      .replaceAll("_", " ") ?? "—")
+                  )}
                 </td>
                 <td>{r.terms ? cash(r.terms.unit_price) : "—"}</td>
                 <td>{r.terms?.quantity}</td>

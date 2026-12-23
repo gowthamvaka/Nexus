@@ -26,6 +26,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.exc import IntegrityError, DBAPIError
 from .infrastructure import database, Store, Conflict, Missing
+from .negotiation.gemini import AgentUnavailable
 from .simulation.engine import (
     initialize,
     command,
@@ -230,8 +231,11 @@ def create_app(
     @app.exception_handler(Conflict)
     @app.exception_handler(IntegrityError)
     @app.exception_handler(DBAPIError)
+    @app.exception_handler(AgentUnavailable)
     async def errors(request, exc):
-        if isinstance(exc, HTTPException):
+        if isinstance(exc, AgentUnavailable):
+            code, msg = 503, str(exc)
+        elif isinstance(exc, HTTPException):
             code, msg = exc.status_code, exc.detail
         elif isinstance(exc, RequestValidationError):
             code, msg = 422, "invalid input"
@@ -621,9 +625,18 @@ def create_app(
             db = Store(conn)
             db.one("select id from negotiations where id=:nid", nid=nid)
             return db.rows(
-                """select m.*,n.version scenario_version,e.reason_code from messages m
+                """select m.*,n.version scenario_version,e.reason_code,
+             case when d.message_id is null and m.sender <> 'SYSTEM' then
+               jsonb_build_object('source','LEGACY_UNKNOWN')
+             when d.message_id is null then null else jsonb_build_object(
+               'source',d.source,'provider',d.provider,'model',d.model,
+               'prompt_version',d.prompt_version,'round',d.round,
+               'explanation',d.explanation,'validation',d.validation,
+               'fallback',d.fallback,'attempts',d.attempts,'created_at',d.created_at,
+               'context',d.context) end decision from messages m
              join negotiations n on n.id=m.negotiation_id
              left join decision_explanations e on e.message_id=m.id
+             left join decision_evidence d on d.message_id=m.id
              where negotiation_id=:nid and seq>:cursor order by seq""",
                 nid=nid,
                 cursor=cursor,

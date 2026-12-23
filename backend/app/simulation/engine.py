@@ -77,11 +77,51 @@ def audit_messages(db, p, t, buyer, seller, agents, nid, parent, messages):
                 "WITHDRAW": "WITHDRAWN",
             }.get(m.type.value)
             if m.type.value == "REJECT":
-                reason = actor.constraint_reason(previous)
-                if reason == "TERMS_FEASIBLE":
-                    reason = "ASPIRATION_NOT_MET"
+                if m.seq in t.decision_evidence:
+                    reason = "AGENT_REJECTED"
+                else:
+                    reason = actor.constraint_reason(previous)
+                    if reason == "TERMS_FEASIBLE":
+                        reason = "ASPIRATION_NOT_MET"
             if t.decision_sources.get(m.seq) == "GEMINI":
                 reason = "GEMINI_" + (reason or "OTHER")
+            evidence = t.decision_evidence.get(m.seq)
+            if evidence is None:
+                evidence = dict(
+                    source="POLICY",
+                    provider="none",
+                    model="none",
+                    prompt_version="offline-policy",
+                    round=m.seq,
+                    explanation="The offline policy selected this action.",
+                    validation="VALID",
+                    fallback=False,
+                    attempts=1,
+                    context={"history_messages": m.seq - 1},
+                )
+            db.query(
+                """insert into decision_evidence
+                (message_id,source,provider,model,prompt_version,round,explanation,
+                 validation,fallback,attempts,context)
+                values(:mid,:source,:provider,:model,:prompt_version,:round,:explanation,
+                       :validation,:fallback,:attempts,:context)""",
+                mid=mid,
+                **{
+                    k: evidence[k]
+                    for k in (
+                        "source",
+                        "provider",
+                        "model",
+                        "prompt_version",
+                        "round",
+                        "explanation",
+                        "validation",
+                        "fallback",
+                        "attempts",
+                        "context",
+                    )
+                },
+            )
             db.query(
                 "insert into decision_explanations values(:mid,:reason)",
                 mid=mid,
@@ -503,6 +543,38 @@ def rebuild(db, run, c, cause=None, shock=None):
         key: None if limit is None else max(0, limit - retained_spend.get(key, 0))
         for key, limit in retailer_limits.items()
     }
+    shocks = shock if isinstance(shock, list) else ([shock] if shock else [])
+    memory = {}
+    if version > 1:
+        for agent in db.rows("select id,code from agents where run_id=:run"):
+            with db.scope(agent["id"]):
+                rows = db.rows(
+                    """select n.code,n.version,m.type,m.terms,
+                    (select coalesce(jsonb_agg(jsonb_build_object(
+                        'action',x.type,'terms',case when x.terms is null then null else
+                        jsonb_build_object('quantity',x.terms->'quantity',
+                          'price',x.terms->'unit_price','day',x.terms->'day') end
+                      ) order by x.seq), '[]'::jsonb)
+                     from (select other.seq,other.type,other.terms from messages other
+                           where other.negotiation_id=n.id and other.sender<>:actor
+                             and other.sender<>'SYSTEM' order by other.seq desc limit 4) x
+                    ) as received from agent_decisions d
+                    join messages m on m.id=d.message_id
+                    join negotiations n on n.id=m.negotiation_id
+                    where d.agent_id=:aid and n.run_id=:run
+                    order by n.version desc,m.seq desc limit 8""",
+                    aid=agent["id"],
+                    actor=agent["code"],
+                )
+            memory[agent["code"]] = [
+                dict(
+                    subject=r["code"],
+                    version=r["version"],
+                    actions=[dict(action=r["type"], terms=r["terms"])],
+                    received=r["received"],
+                )
+                for r in reversed(rows)
+            ]
     p = Planner(
         c,
         version,
@@ -512,11 +584,18 @@ def rebuild(db, run, c, cause=None, shock=None):
         previous,
         budget_available=budget,
         retailer_budgets=retailer_budgets,
+        disruptions=shocks,
+        memory=memory,
     )
     if shock:
         p.demand = [o for o in p.demand if o.id in affected]
     p.build()
-    shocks = shock if isinstance(shock, list) else ([shock] if shock else [])
+    for decision in p.routing_decisions:
+        db.event(
+            "planning.routing_decision",
+            dict(agent="M1", version=version, **decision),
+            cause,
+        )
     if any(s.type == "COST" for s in shocks) and p.blocked:
         raise Conflict("cost amendment failed; previous commitments retained")
     ids = audit(db, p, cause, previous)

@@ -42,6 +42,7 @@ jobs:
       - name: Start isolated browser test stack
         run: docker compose up --build --wait api
         env:
+          NEXUS_AGENT_MODE: policy
           NEXUS_REQUESTS_PER_MINUTE: "10000"
           NEXUS_WRITES_PER_MINUTE: "10000"
           NEXUS_CONNECTIONS_PER_MINUTE: "10000"

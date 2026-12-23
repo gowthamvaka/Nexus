@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 .env
+.gemini-api-key
 .nexus-hosted.env
 .nexus-manual-qa-*.yml
 frontend/node_modules/

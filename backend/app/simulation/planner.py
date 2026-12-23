@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from ..agents import Manufacturer, Supplier, Logistics, Retailer, Policy
 from ..domain import Dispatch, Order, CHIPS_PER_CONTROLLER, CASINGS_PER_CONTROLLER
 from ..negotiation import Thread
+from ..negotiation.gemini import mode as agent_mode, route_preferences
 from ..replanning import allocate
 
 SELL = (0.7, 0.2, 0.1)
@@ -58,17 +59,30 @@ class Lot:
         }
 
 
-def schedule(c, available, tick, demand, blocked, rejected_dates=None):
+def schedule(
+    c,
+    available,
+    tick,
+    demand,
+    blocked,
+    rejected_dates=None,
+    routing=None,
+    supplier_arrivals=None,
+):
     """Earliest production first, cheapest feasible transport including lateness."""
     lots = []
     rejected_dates = rejected_dates or {}
+    supplier_arrivals = supplier_arrivals or {"S1": 1, "S2": 2}
     for o in sorted(demand, key=lambda o: (-o.priority, o.latest, o.id)):
         excluded = rejected_dates.get(o.id, ())
         remaining = o.quantity
         tentative = []
         stock = available.copy()
         for day in range(max(1, tick), o.latest - 1):
-            for supplier, arrival in (("S1", 1), ("S2", 2)):
+            suppliers = list(supplier_arrivals.items())
+            if routing:
+                suppliers.sort(key=lambda item: routing["suppliers"].index(item[0]))
+            for supplier, arrival in suppliers:
                 if supplier in blocked or day < arrival:
                     continue
                 choices = sorted(
@@ -81,6 +95,8 @@ def schedule(c, available, tick, demand, blocked, rejected_dates=None):
                     and day + delay not in excluded
                     and name not in blocked
                 )
+                if routing:
+                    choices.sort(key=lambda item: routing["carriers"].index(item[1]))
                 for _, carrier in choices:
                     unit = Lot(o.id, supplier, carrier, day, 1)
                     qty = min(
@@ -119,6 +135,8 @@ class Planner:
         previous,
         budget_available=None,
         retailer_budgets=None,
+        disruptions=(),
+        memory=None,
     ):
         self.c, self.version, self.tick = c, version, tick
         self.available, self.frozen, self.previous = available, frozen, previous
@@ -135,6 +153,15 @@ class Planner:
         self.prices = {}
         self.blocked = set()
         self.attempts = []
+        self.disruptions = tuple(disruptions)
+        self.memory = {k: list(v) for k, v in (memory or {}).items()}
+        self.routing_decisions = []
+        self.resource_caps = {}
+        self.order_caps = {}
+        self.supplier_arrivals = {
+            "S1": max(1, previous.get("S1", {}).get("arrival_day", 1)),
+            "S2": 2,
+        }
         self.demand = []
         for o in orders(c):
             fixed = frozen[o.id]
@@ -145,7 +172,32 @@ class Planner:
                     )
                 )
 
-    def negotiate(self, key, buyer, seller, amend=False, schedule=()):
+    def negotiate(
+        self, key, buyer, seller, amend=False, schedule=(), quantity=None, day=None
+    ):
+        participants = (buyer.id, seller.id)
+        situation = {
+            aid: dict(
+                subject=key,
+                scenario_version=self.version,
+                alternatives=(
+                    ["S1", "S2"]
+                    if key in ("S1", "S2")
+                    else ["L1", "L2"]
+                    if key in TRANSIT
+                    else []
+                ),
+                disruptions=[
+                    dict(
+                        type=s.type,
+                        target=s.target.agent,
+                        **({"new_value": s.new_value} if s.target.agent == aid else {}),
+                    )
+                    for s in self.disruptions
+                ],
+            )
+            for aid in participants
+        }
         t = Thread(
             f"{key}-{len(self.threads) + 1}",
             buyer,
@@ -155,18 +207,71 @@ class Planner:
             tick=self.tick,
             seller_first=amend,
             schedule=schedule,
+            required_quantity=quantity,
+            required_day=day,
+            situation=situation,
+            memory=self.memory,
         )
         self.threads.append((key, t, buyer, seller))
         # Planning stops before acceptance. The writer supplies the durable hold.
         a = t.prepare()
+        for aid in participants:
+            own = [
+                dict(
+                    action=m.type.value,
+                    terms=(
+                        None
+                        if m.terms is None
+                        else dict(
+                            quantity=m.terms.quantity,
+                            price=m.terms.price,
+                            day=m.terms.day,
+                        )
+                    ),
+                )
+                for m in t.history
+                if m.sender == aid
+            ]
+            received = [
+                dict(
+                    action=m.type.value,
+                    terms=(
+                        None
+                        if m.terms is None
+                        else dict(
+                            quantity=m.terms.quantity,
+                            price=m.terms.price,
+                            day=m.terms.day,
+                        )
+                    ),
+                )
+                for m in t.history
+                if m.sender != aid and m.sender != "SYSTEM"
+            ]
+            self.memory[aid] = (
+                self.memory.get(aid, [])
+                + [
+                    dict(
+                        subject=key,
+                        version=self.version,
+                        actions=own,
+                        received=received,
+                        outcome=t.status,
+                    )
+                ]
+            )[-8:]
         reason = "TERMS_AVAILABLE"
         if not a:
             last = t.history[-1] if t.history else None
             incoming = next((m.terms for m in reversed(t.history) if m.terms), None)
             actor = buyer if last and last.sender == buyer.id else seller
-            reason = actor.constraint_reason(incoming)
-            if reason == "TERMS_FEASIBLE":
-                reason = "ASPIRATION_NOT_MET"
+            evidence = t.decision_evidence.get(last.seq) if last else None
+            if evidence:
+                reason = t.termination_reason or evidence["reason"]
+            else:
+                reason = actor.constraint_reason(incoming)
+                if reason == "TERMS_FEASIBLE":
+                    reason = "ASPIRATION_NOT_MET"
         affected_orders = sorted(
             {
                 lot.order
@@ -193,6 +298,7 @@ class Planner:
 
     def purchase(self, key, n, request, day, schedule=(), budget=None):
         c = self.c
+        live = agent_mode() == "live"
         emergency = self.version > 1 and key in ("S1", "S2")
         ceiling, target, minimum, floor, ask, cost, maximum = {
             "S1": (6000, 4600, 40, 4800, 6200, c.chip1_cost, self.available["S1"]),
@@ -219,9 +325,9 @@ class Planner:
                 ceiling,
                 target,
                 min(minimum, n),
-                request,
+                n if live else request,
                 day,
-                day + int(key == "S1"),
+                min(2, day + 1) if key == "S1" else day,
                 BUY,
                 beta,
             ),
@@ -235,17 +341,24 @@ class Planner:
                 max(floor, cost),
                 max(ask, cost),
                 min(n, 10 if key.startswith("L") else 20),
-                max(n, maximum) if key != "S1" else n,
+                n if live else (max(n, maximum) if key != "S1" else n),
                 day,
-                day + int(key == "S1"),
+                min(2, day + 1) if key == "S1" else day,
                 SELL,
                 prefer_later=key == "S1",
             ),
         )
-        return self.negotiate(key, buyer, seller, schedule=schedule)
+        return self.negotiate(
+            key,
+            buyer,
+            seller,
+            schedule=schedule,
+            quantity=n if schedule or not live else None,
+        )
 
     def build(self):
         c = self.c
+        routing = None
         # Every failed attempt eliminates a resource or an order/date pair.
         # Rebuild from unmodified stock before negotiating the next feasible date.
         rejected_dates = {o.id: set() for o in self.demand}
@@ -260,17 +373,90 @@ class Planner:
         attempts = (
             1 + len(purchases) + sum(o.latest - o.earliest + 2 for o in self.demand)
         )
-        for _ in range(attempts):
+        if agent_mode() == "live":
+            attempts += 12
+        for attempt in range(attempts):
+            if self.demand and agent_mode() == "live":
+                routing = route_preferences(
+                    dict(
+                        agent_id="M1",
+                        role="Manufacturer",
+                        scenario_version=self.version,
+                        planning_attempt=attempt + 1,
+                        production_demand=sum(o.quantity for o in self.demand),
+                        factory_capacity=sum(
+                            v for k, v in self.available.items() if k.startswith("M1/")
+                        ),
+                        procurement_budget=self.budget_available,
+                        supplier_options=["S1", "S2"],
+                        carrier_options=["L1", "L2"],
+                        order_options=[o.id for o in self.demand],
+                        orders=[
+                            dict(
+                                id=o.id,
+                                quantity=o.quantity,
+                                priority=o.priority,
+                                preferred=o.preferred,
+                                latest=o.latest,
+                            )
+                            for o in self.demand
+                        ],
+                        supplier_arrival_days=dict(self.supplier_arrivals),
+                        transit_days=TRANSIT,
+                        disruptions=[
+                            dict(type=s.type, target=s.target.agent)
+                            for s in self.disruptions
+                        ],
+                        excluded_resources=sorted(self.blocked),
+                        negotiated_resource_caps=dict(self.resource_caps),
+                        negotiated_order_caps=dict(self.order_caps),
+                        excluded_delivery_days={
+                            k: sorted(v) for k, v in rejected_dates.items() if v
+                        },
+                        prior_negotiations=[
+                            dict(
+                                subject=key,
+                                status=t.status,
+                                messages=[
+                                    dict(
+                                        sender=m.sender,
+                                        action=m.type.value,
+                                        terms=(
+                                            None
+                                            if m.terms is None
+                                            else dict(
+                                                quantity=m.terms.quantity,
+                                                price=m.terms.price,
+                                                day=m.terms.day,
+                                            )
+                                        ),
+                                    )
+                                    for m in t.history[-8:]
+                                ],
+                            )
+                            for key, t, _, _ in self.threads[-8:]
+                        ],
+                    )
+                )
+                self.routing_decisions.append(routing)
             for thread in self.deals.values():
                 thread.status = "EXPIRED"
                 thread.agreement = None
             self.deals = {}
             self.prices = {}
             stock = self.available.copy()
+            for key, cap in self.resource_caps.items():
+                stock[key] = min(stock[key], cap)
             for key in self.blocked:
                 if key in stock:
                     stock[key] = 0
-            demand = [o for o in self.demand if o.id not in self.blocked]
+            demand = [
+                replace(
+                    o, quantity=min(o.quantity, self.order_caps.get(o.id, o.quantity))
+                )
+                for o in self.demand
+                if o.id not in self.blocked
+            ]
             total = sum(o.quantity for o in demand)
             cap = min(
                 stock["S1"] // CHIPS_PER_CONTROLLER
@@ -278,12 +464,29 @@ class Planner:
                 stock["CASING"] // CASINGS_PER_CONTROLLER,
                 sum(v for k, v in stock.items() if k.startswith("M1/")),
             )
-            quotas = allocate(demand, cap)
+            if routing:
+                ranked = [
+                    replace(
+                        o,
+                        priority=len(routing["orders"]) - routing["orders"].index(o.id),
+                    )
+                    for o in demand
+                ]
+            else:
+                ranked = demand
+            quotas = allocate(ranked, cap)
             selected = [
-                replace(o, quantity=quotas[o.id]) for o in demand if quotas[o.id]
+                replace(o, quantity=quotas[o.id]) for o in ranked if quotas[o.id]
             ]
             self.lots = schedule(
-                c, stock, self.tick, selected, self.blocked, rejected_dates
+                c,
+                stock,
+                self.tick,
+                selected,
+                self.blocked,
+                rejected_dates,
+                routing,
+                self.supplier_arrivals,
             )
             counts = quantities(self.lots)
             unavailable = {
@@ -298,6 +501,8 @@ class Planner:
             expense = units * c.assembly
             budget = self.budget_available
             for key, day, cost in purchases:
+                if key == "S1":
+                    day = self.supplier_arrivals[key]
                 n = counts[key]
                 if not n:
                     continue
@@ -342,6 +547,22 @@ class Planner:
                         )
                         day = slots[0].dispatch_day
                     terms = self.purchase(key, n - keep, request, day, slots, budget)
+                    if (
+                        key == "S1"
+                        and terms
+                        and terms.day > day
+                        and agent_mode() == "live"
+                    ):
+                        self.supplier_arrivals[key] = terms.day
+                        break
+                    if (
+                        terms
+                        and not slots
+                        and terms.quantity < n - keep
+                        and agent_mode() == "live"
+                    ):
+                        self.resource_caps[key] = keep + terms.quantity
+                        break
                     if not terms or terms.quantity != n - keep:
                         self.blocked.add(key)
                         break
@@ -354,6 +575,8 @@ class Planner:
                 self.prices[key] = dict(
                     price=(subtotal + n // 2) // n, qty=n, retained=keep, parts=parts
                 )
+                if key == "S1" and agent_mode() == "live":
+                    self.prices[key]["arrival_day"] = self.supplier_arrivals[key]
                 expense += subtotal
             else:
                 floor = (105 * expense + 100 * units - 1) // (100 * units)
@@ -391,7 +614,7 @@ class Planner:
                             ceiling,
                             want,
                             max(1, o.floor),
-                            o.quantity,
+                            q if agent_mode() == "live" else o.quantity,
                             o.earliest,
                             o.latest,
                             weights,
@@ -412,7 +635,22 @@ class Planner:
                             SELL,
                         ),
                     )
-                    terms = self.negotiate(o.id, buyer, seller, amend)
+                    terms = self.negotiate(
+                        o.id,
+                        buyer,
+                        seller,
+                        amend,
+                        quantity=None if agent_mode() == "live" else q,
+                        day=day,
+                    )
+                    if (
+                        terms
+                        and terms.quantity < q
+                        and agent_mode() == "live"
+                        and terms.quantity >= max(1, o.floor)
+                    ):
+                        self.order_caps[o.id] = terms.quantity
+                        break
                     if not terms or terms.quantity != q or terms.day != day:
                         rejected_dates[o.id].add(day)
                         if len(rejected_dates[o.id]) == o.latest - o.earliest + 1:
