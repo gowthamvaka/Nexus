@@ -1,4 +1,5 @@
 *
+.gemini-api-key
 !backend
 !backend/**
 backend/**/__pycache__

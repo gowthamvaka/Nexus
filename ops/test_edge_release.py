@@ -51,6 +51,7 @@ def main():
             **os.environ,
             "NEXUS_SECRET_DIR": str(directory),
             "NEXUS_IMAGE": args.image,
+            "NEXUS_AGENT_MODE": "policy",
             "NEXUS_CADDY_IMAGE": args.caddy_image,
             "NEXUS_DOMAIN": "localhost",
             "NEXUS_EDGE_SUBNET": "172.29.244.0/24",

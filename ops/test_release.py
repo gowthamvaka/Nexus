@@ -62,6 +62,7 @@ def main():
             **os.environ,
             "NEXUS_SECRET_DIR": str(directory),
             "NEXUS_IMAGE": args.image,
+            "NEXUS_AGENT_MODE": "policy",
             "TRUSTED_PROXY_IPS": "127.0.0.1",
         }
         base = [

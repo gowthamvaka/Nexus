@@ -12,6 +12,7 @@ from ..domain import (
     natural,
 )
 from ..agents import Agent
+from .gemini import choose as gemini_choose, mode as agent_mode
 
 
 class Thread:
@@ -26,6 +27,10 @@ class Thread:
         tick=0,
         seller_first=False,
         schedule: tuple[Dispatch, ...] = (),
+        required_quantity=None,
+        required_day=None,
+        situation=None,
+        memory=None,
     ):
         natural(version, minimum=1)
         natural(tick)
@@ -39,6 +44,10 @@ class Thread:
         self.key, self.version = key, version
         self._agents = (buyer, seller)
         self.schedule = tuple(schedule)
+        self.required_quantity = required_quantity
+        self.required_day = required_day
+        self.situation = situation or {}
+        self.memory = memory or {}
         self.limit = 3 if amendment else 6
         self.status = "OPEN"
         self.termination_reason = None
@@ -52,6 +61,9 @@ class Thread:
         self._clock = tick
         self._request = None
         self.agreement = None
+        self._decision_cache = None
+        self.decision_sources = {}
+        self.decision_evidence = {}
 
     @property
     def history(self):
@@ -90,22 +102,50 @@ class Thread:
             terms,
         )
 
+    def _incoming(self, side):
+        offer = self._previous[1 - side]
+        return self._request if offer is None and side == 1 else offer
+
     def decide(self):
         if not self.active:
             raise ValueError("thread closed")
+        if self._decision_cache and self._decision_cache[0] == len(self._history):
+            return self._decision_cache[1]
         i = self._side
-        incoming = self._previous[1 - i]
-        kind, terms = self._agents[i].respond(
-            incoming, self._previous[i], self._counts[i] + 1, self.limit
-        )
-        if self._request and not incoming and i == 1:
-            terms = self._agents[i].propose(self._request, None, 1, self.limit)
-            kind = Kind.OFFER if terms else Kind.REJECT
+        incoming = self._incoming(i)
+        if agent_mode() == "live":
+            evidence = {}
+            kind, terms = gemini_choose(
+                self._agents[i],
+                incoming,
+                self._previous[i],
+                self._counts[i] + 1,
+                self.limit,
+                self.history,
+                self._request,
+                self.schedule,
+                self.required_quantity,
+                self.required_day,
+                context_extra=dict(
+                    self.situation.get(self._agents[i].id, {}),
+                    private_memory=self.memory.get(self._agents[i].id, [])[-8:],
+                ),
+                evidence=evidence,
+            )
+            seq = len(self._history) + 1
+            self.decision_sources[seq] = evidence["source"]
+            self.decision_evidence[seq] = evidence
+        else:
+            kind, terms = self._agents[i].respond(
+                incoming, self._previous[i], self._counts[i] + 1, self.limit
+            )
         if terms and self.schedule:
             terms = TransportTerms(
                 terms.quantity, terms.price, terms.day, self.schedule
             )
-        return self._message(kind, terms)
+        message = self._message(kind, terms)
+        self._decision_cache = (len(self._history), message)
+        return message
 
     def submit(self, msg: Message, tick: int, reserve: Callable[[Agreement], bool]):
         if msg.message_id in self._seen:
@@ -127,7 +167,7 @@ class Thread:
         i, kind, terms = self._side, msg.type, msg.terms
         if terms is not None and getattr(terms, "schedule", ()) != self.schedule:
             raise ValueError("dispatch schedule cannot change during price negotiation")
-        incoming = self._previous[1 - i]
+        incoming = self._incoming(i)
         if kind in (Kind.REJECT, Kind.WITHDRAW):
             if terms is not None:
                 raise ValueError("unexpected terms")
@@ -147,7 +187,10 @@ class Thread:
                 self.termination_reason = "RESERVATION_FAILED"
         else:
             expected = Kind.COUNTER if incoming else Kind.OFFER
-            if not ((kind == Kind.REQUEST and not self._history) or kind == expected):
+            if not (
+                (kind == Kind.REQUEST and i == 0 and not self._history)
+                or kind == expected
+            ):
                 raise ValueError("illegal action")
             if not isinstance(terms, Terms) or self._agents[i].evaluate(terms) is None:
                 raise ValueError("infeasible terms")
@@ -156,6 +199,8 @@ class Thread:
                 raise ValueError("backward concession")
             if kind == Kind.REQUEST:
                 self._request = terms
+                self._previous[i] = terms
+                self._counts[i] += 1
             else:
                 self._previous[i] = terms
                 self._counts[i] += 1

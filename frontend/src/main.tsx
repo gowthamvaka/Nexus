@@ -277,9 +277,11 @@ function ViewerWorkspace({
         <div className="bar">
           <Brand />
           <div className="right">
-            <button aria-label="Sign out" className="exit" onClick={logout}>
-              <LogOut size={18} />
-            </button>
+            {token !== "nexus-public-demo" && (
+              <button aria-label="Sign out" className="exit" onClick={logout}>
+                <LogOut size={18} />
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -661,14 +663,14 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
               <i />
               {online ? "Live" : selected ? "Connecting" : "Ready"}
             </span>
-            <button
+            {token !== "nexus-public-demo" && <button
               title="Sign out"
               aria-label="Sign out"
               className="exit"
               onClick={logout}
             >
               <LogOut size={18} />
-            </button>
+            </button>}
           </div>
         </div>
       </header>
@@ -881,6 +883,28 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
 }
 function App() {
   const [token, set] = useState("");
+  const [checking, setChecking] = useState(true);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/v1/demo-access", { signal: controller.signal })
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (data?.enabled) {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has("operator")) {
+            url.searchParams.delete("operator");
+            window.history.replaceState(null, "", url);
+          }
+          set("nexus-public-demo");
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!controller.signal.aborted) setChecking(false);
+      });
+    return () => controller.abort();
+  }, []);
+  if (checking) return <div className="login">Connecting to Nexus…</div>;
   return token ? (
     <Workspace token={token} logout={() => set("")} />
   ) : (

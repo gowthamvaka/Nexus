@@ -129,6 +129,7 @@ class MessageResponse(Response):
     tick: int
     scenario_version: int
     reason_code: str | None
+    decision: dict[str, Any] | None = None
 
 
 class InventoryResponse(Response):

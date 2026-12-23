@@ -3,9 +3,17 @@
 from hashlib import sha256
 import secrets
 import re
+import os
 from sqlalchemy import text
 
 from .infrastructure import Store
+
+PUBLIC_DEMO_TOKEN = "nexus-public-demo"
+
+
+def public_demo_enabled():
+    return os.getenv("NEXUS_PUBLIC_DEMO", "false").lower() == "true"
+
 
 ROLES = ("administrator", "operator", "manager", "analyst", "auditor", "viewer")
 PERMISSIONS = {
@@ -32,6 +40,10 @@ def issue_token():
 def principal(engine, token, bootstrap, allow_bootstrap):
     if not token:
         return None
+    if public_demo_enabled() and secrets.compare_digest(
+        token.encode(), PUBLIC_DEMO_TOKEN.encode()
+    ):
+        return {"id": "public-demo", "name": "public-demo", "role": "operator"}
     if allow_bootstrap and secrets.compare_digest(token.encode(), bootstrap.encode()):
         return {"id": "bootstrap", "name": "local-operator", "role": "administrator"}
     with engine.connect() as conn:
