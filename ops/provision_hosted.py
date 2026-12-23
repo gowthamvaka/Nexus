@@ -5,15 +5,19 @@ from pathlib import Path
 import secrets
 import subprocess
 import sys
-from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
+import re
 
 import psycopg2
 from psycopg2 import sql
 
 
 def normalize(url):
+    url = url.strip()
     parts = urlsplit(url.replace("postgres://", "postgresql://", 1))
-    if parts.scheme != "postgresql" or not parts.hostname or not parts.username:
+    if (parts.scheme != "postgresql" or not parts.hostname or not parts.username
+            or not parts.password or not re.fullmatch(r"/[A-Za-z0-9_]+", parts.path)
+            or any(c.isspace() for c in url) or url.count("://") != 1):
         raise ValueError("Expected a PostgreSQL connection URL")
     query = dict(parse_qsl(parts.query))
     query.setdefault("sslmode", "require")
@@ -21,16 +25,20 @@ def normalize(url):
 
 
 def main():
-    admin = normalize(getpass.getpass("Hosted external administrator URL (hidden): "))
+    admin = normalize(os.getenv("NEXUS_ADMIN_URL") or
+                      getpass.getpass("Hosted external administrator URL (hidden): "))
     path = Path(".nexus-hosted.env")
     if path.exists():
         values = dict(line.split("=", 1) for line in path.read_text().splitlines())
         runtime = values["DATABASE_URL"]
-        password = __import__("urllib.parse", fromlist=["unquote"]).unquote(
-            urlsplit(runtime).password or ""
-        )
+        password = unquote(urlsplit(runtime).password or "")
         if not password or urlsplit(runtime).hostname != urlsplit(admin).hostname:
             raise ValueError("Existing hosted settings do not match this database")
+        parts = urlsplit(admin)
+        host = parts.hostname + (f":{parts.port}" if parts.port else "")
+        runtime = urlunsplit(parts._replace(netloc=f"nexus_app:{quote(password, safe='')}@{host}"))
+        path.write_text(f"DATABASE_URL={runtime}\nOPERATOR_TOKEN={values['OPERATOR_TOKEN']}\n",
+                        encoding="utf-8")
     else:
         password = secrets.token_hex(32)
         parts = urlsplit(admin)
