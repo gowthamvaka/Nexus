@@ -18,3 +18,5 @@ jobs:
       - run: ruff format --check backend
       - run: python -m pytest backend/tests -q
       - run: python -m backend.demo
+        env:
+          NEXUS_AGENT_MODE: policy

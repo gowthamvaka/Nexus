@@ -75,6 +75,19 @@ export type Message = {
   recipient: string;
   type: string;
   reason_code?: string | null;
+  decision?: { source: "LEGACY_UNKNOWN" } | {
+    source: "GEMINI" | "MOCK" | "POLICY";
+    provider: string;
+    model: string;
+    prompt_version: string;
+    round: number;
+    explanation: string;
+    validation: string;
+    fallback: boolean;
+    attempts: number;
+    created_at: string;
+    context: { explanation_source?: string };
+  } | null;
   terms: null | {
     quantity: number;
     unit_price: number;
@@ -167,7 +180,8 @@ export function client(token: string) {
           ...(requestKey ? { "Idempotency-Key": requestKey } : {}),
         },
         body: body === undefined ? undefined : JSON.stringify(body),
-        signal: AbortSignal.timeout(25000),
+        // Live negotiations can require many sequential provider calls.
+        signal: AbortSignal.timeout(body === undefined ? 25000 : 600000),
       });
     let res: Response;
     try {

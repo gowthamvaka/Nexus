@@ -64,6 +64,9 @@ def test_replay(service, run):
             for m in service.get(
                 "/api/v1/negotiations/" + n["id"] + "/messages"
             ).json():
+                # Wall-clock audit timestamps differ between independent runs.
+                if m.get("decision"):
+                    m["decision"].pop("created_at", None)
                 rows.append(
                     {k: v for k, v in m.items() if k not in {"negotiation_id", "id"}}
                 )

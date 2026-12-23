@@ -15,6 +15,18 @@ An interactive multi-agent supply chain simulator that negotiates orders, reacts
 
 The default scenario has two suppliers, a manufacturer, two carriers and two retailers. Agents use distinct policies and private limits. Reservations and agreements are validated before commitment, and historical plan projections are preserved.
 
+## Hackathon demo
+
+Open [Nexus](https://nexus-hackathon-iagz.onrender.com/) to enter the shared
+demo workspace automatically when public demo access is enabled. Judges can
+start simulations, apply disruptions and inspect analytics without signing in.
+The old operator query link also opens the public dashboard.
+
+Set `NEXUS_PUBLIC_DEMO=true` to enable this mode on a synthetic demo instance.
+The public workspace uses a shared operator identity. Visitors can see and
+modify shared simulation data and consume API quota. Keep real data and
+administrator credentials private, and disable public mode after the event.
+
 ## Run locally
 
 Install Docker Desktop with Linux containers and Docker Compose v2, plus Python 3.10 or later. Start Docker Desktop first. Run these commands from the cloned repository root.

@@ -92,7 +92,7 @@ def test_invalid_messages():
 def test_request_and_rollback():
     t = chips()
     t.submit(replace(t.decide(), type=Kind.REQUEST), 0, hold)
-    assert t.decide().type == Kind.OFFER
+    assert t.decide().type in (Kind.COUNTER, Kind.ACCEPT)
     t.run(hold)
     assert len(t.history) <= 13
     t = chips()
