@@ -45,7 +45,12 @@ from .evaluation import evaluate, churn, quantity_summary
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from .security import (
-    principal, permission, PERMISSIONS, RequestBudget, issue_token, public_demo_enabled,
+    principal,
+    permission,
+    PERMISSIONS,
+    RequestBudget,
+    issue_token,
+    public_demo_enabled,
 )
 from pydantic import BaseModel, Field
 from .schemas.responses import (

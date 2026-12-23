@@ -1,4 +1,5 @@
 """Optional Gemini negotiation decisions with deterministic safety checks."""
+
 from dataclasses import replace
 import json
 import logging
@@ -19,7 +20,11 @@ GOALS = {
 
 def choose(agent, incoming, previous, turn, turns, baseline):
     key = os.getenv("GEMINI_API_KEY", "")
-    if not key or os.getenv("NEXUS_GEMINI_ENABLED", "").lower() != "true" or incoming is None:
+    if (
+        not key
+        or os.getenv("NEXUS_GEMINI_ENABLED", "").lower() != "true"
+        or incoming is None
+    ):
         return baseline, False
     counter = agent.propose(incoming, previous, turn, turns)
     if counter is None:
@@ -27,16 +32,30 @@ def choose(agent, incoming, previous, turn, turns, baseline):
     p = agent.policy
 
     def describe(t):
-        return None if t is None else dict(price=t.price, quantity=t.quantity, day=t.day)
+        return (
+            None if t is None else dict(price=t.price, quantity=t.quantity, day=t.day)
+        )
 
     payload = dict(
-        role=type(agent).__name__, agent=agent.id, buying=p.buying,
+        role=type(agent).__name__,
+        agent=agent.id,
+        buying=p.buying,
         goal=GOALS.get(type(agent).__name__, "Negotiate feasible terms."),
-        private_policy=dict(price_limit=p.limit, target=p.target,
-            quantity_min=p.minimum, quantity_max=p.maximum, earliest=p.earliest,
-            latest=p.latest, weights=p.weights, budget=agent.budget),
-        incoming=describe(incoming), suggested_counter=describe(counter),
-        previous_offer=describe(previous), turn=turn, max_turns=turns,
+        private_policy=dict(
+            price_limit=p.limit,
+            target=p.target,
+            quantity_min=p.minimum,
+            quantity_max=p.maximum,
+            earliest=p.earliest,
+            latest=p.latest,
+            weights=p.weights,
+            budget=agent.budget,
+        ),
+        incoming=describe(incoming),
+        suggested_counter=describe(counter),
+        previous_offer=describe(previous),
+        turn=turn,
+        max_turns=turns,
         acceptance_allowed=baseline[0] == Kind.ACCEPT,
     )
     prompt = (
@@ -51,17 +70,26 @@ def choose(agent, incoming, previous, turn, turns, baseline):
     model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
     if not model.replace("-", "").replace(".", "").isalnum():
         return baseline, False
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json",
-            "responseSchema": {"type": "OBJECT", "properties": {
-                "action": {"type": "STRING", "enum": ["ACCEPT", "COUNTER"]},
-                "price": {"type": "INTEGER"}
-            }, "required": ["action", "price"]}},
-    }).encode()
+    body = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseSchema": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "action": {"type": "STRING", "enum": ["ACCEPT", "COUNTER"]},
+                        "price": {"type": "INTEGER"},
+                    },
+                    "required": ["action", "price"],
+                },
+            },
+        }
+    ).encode()
     request = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key},
+        data=body,
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
         method="POST",
     )
     try:

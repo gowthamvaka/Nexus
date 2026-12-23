@@ -16,9 +16,17 @@ def test_gemini_selects_validated_action(monkeypatch):
 
     def response(request, timeout):
         assert "test-key" not in request.full_url
-        data = {"candidates": [{"content": {"parts": [
-            {"text": json.dumps({"action": "COUNTER", "price": 5000})}
-        ]}}]}
+        data = {
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {"text": json.dumps({"action": "COUNTER", "price": 5000})}
+                        ]
+                    }
+                }
+            ]
+        }
         return io.BytesIO(json.dumps(data).encode())
 
     monkeypatch.setattr(gemini.urllib.request, "urlopen", response)
@@ -34,8 +42,10 @@ def test_gemini_failure_falls_back(monkeypatch):
     baseline = agent.respond(incoming, None, 1, 6)
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("NEXUS_GEMINI_ENABLED", "true")
+
     def fail(*args, **kwargs):
         raise TimeoutError()
+
     monkeypatch.setattr(gemini.urllib.request, "urlopen", fail)
     decision, used = gemini.choose(agent, incoming, None, 1, 6, baseline)
     assert decision == baseline and not used

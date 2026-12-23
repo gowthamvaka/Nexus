@@ -109,8 +109,12 @@ class Thread:
             kind = Kind.OFFER if terms else Kind.REJECT
         if i not in self._gemini_used and incoming is not None:
             (kind, terms), used = gemini_choose(
-                self._agents[i], incoming, self._previous[i],
-                self._counts[i] + 1, self.limit, (kind, terms)
+                self._agents[i],
+                incoming,
+                self._previous[i],
+                self._counts[i] + 1,
+                self.limit,
+                (kind, terms),
             )
             if used:
                 self.decision_sources[len(self._history) + 1] = "GEMINI"
