@@ -881,8 +881,33 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
 }
 function App() {
   const [token, set] = useState("");
+  const [checking, setChecking] = useState(true);
+  useEffect(() => {
+    const controller = new AbortController();
+    if (new URLSearchParams(window.location.search).has("operator")) {
+      setChecking(false);
+      return () => controller.abort();
+    }
+    fetch("/api/v1/demo-access", { signal: controller.signal })
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (data?.enabled) set("nexus-public-demo");
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!controller.signal.aborted) setChecking(false);
+      });
+    return () => controller.abort();
+  }, []);
+  if (checking) return <div className="login">Connecting to Nexus…</div>;
   return token ? (
-    <Workspace token={token} logout={() => set("")} />
+    <Workspace token={token} logout={() => {
+      if (token === "nexus-public-demo") {
+        window.location.search = "?operator=1";
+      } else {
+        set("");
+      }
+    }} />
   ) : (
     <Login open={set} />
   );

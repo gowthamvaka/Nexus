@@ -44,7 +44,9 @@ from .optimization import (
 from .evaluation import evaluate, churn, quantity_summary
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
-from .security import principal, permission, PERMISSIONS, RequestBudget, issue_token
+from .security import (
+    principal, permission, PERMISSIONS, RequestBudget, issue_token, public_demo_enabled,
+)
 from pydantic import BaseModel, Field
 from .schemas.responses import (
     RunResponse,
@@ -253,6 +255,10 @@ def create_app(
         with app.state.engine.connect() as conn:
             conn.exec_driver_sql("SELECT 1")
         return {"status": "ready"}
+
+    @app.get("/api/v1/demo-access")
+    def demo_access():
+        return {"enabled": public_demo_enabled()}
 
     @app.get("/live", response_model=HealthResponse)
     def liveness():
