@@ -19,9 +19,8 @@ The default scenario has two suppliers, a manufacturer, two carriers and two ret
 
 Open [Nexus](https://nexus-hackathon-iagz.onrender.com/) to enter the shared
 demo workspace automatically when public demo access is enabled. Judges can
-start simulations, apply disruptions and inspect analytics. Use
-[`?operator=1`](https://nexus-hackathon-iagz.onrender.com/?operator=1) for
-the private operator sign-in.
+start simulations, apply disruptions and inspect analytics without signing in.
+The old operator query link also opens the public dashboard.
 
 Set `NEXUS_PUBLIC_DEMO=true` to enable this mode on a synthetic demo instance.
 The public workspace uses a shared operator identity. Visitors can see and
