@@ -80,6 +80,8 @@ def audit_messages(db, p, t, buyer, seller, agents, nid, parent, messages):
                 reason = actor.constraint_reason(previous)
                 if reason == "TERMS_FEASIBLE":
                     reason = "ASPIRATION_NOT_MET"
+            if t.decision_sources.get(m.seq) == "GEMINI":
+                reason = "GEMINI_" + (reason or "OTHER")
             db.query(
                 "insert into decision_explanations values(:mid,:reason)",
                 mid=mid,

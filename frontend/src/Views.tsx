@@ -405,7 +405,7 @@ function Conversation({ api, t }: { api: Api; t: Thread }) {
                 <td>{r.sender}</td>
                 <td>{r.type.toLowerCase()}</td>
                 <td>
-                  {r.reason_code?.toLowerCase().replaceAll("_", " ") ?? "—"}
+                  {r.reason_code?.replace(/^GEMINI_/, "").toLowerCase().replaceAll("_", " ") ?? "—"}
                 </td>
                 <td>{r.terms ? cash(r.terms.unit_price) : "—"}</td>
                 <td>{r.terms?.quantity}</td>

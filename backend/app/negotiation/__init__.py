@@ -12,6 +12,7 @@ from ..domain import (
     natural,
 )
 from ..agents import Agent
+from .gemini import choose as gemini_choose
 
 
 class Thread:
@@ -52,6 +53,9 @@ class Thread:
         self._clock = tick
         self._request = None
         self.agreement = None
+        self._decision_cache = None
+        self._gemini_used = set()
+        self.decision_sources = {}
 
     @property
     def history(self):
@@ -93,6 +97,8 @@ class Thread:
     def decide(self):
         if not self.active:
             raise ValueError("thread closed")
+        if self._decision_cache and self._decision_cache[0] == len(self._history):
+            return self._decision_cache[1]
         i = self._side
         incoming = self._previous[1 - i]
         kind, terms = self._agents[i].respond(
@@ -101,11 +107,21 @@ class Thread:
         if self._request and not incoming and i == 1:
             terms = self._agents[i].propose(self._request, None, 1, self.limit)
             kind = Kind.OFFER if terms else Kind.REJECT
+        if i not in self._gemini_used and incoming is not None:
+            (kind, terms), used = gemini_choose(
+                self._agents[i], incoming, self._previous[i],
+                self._counts[i] + 1, self.limit, (kind, terms)
+            )
+            if used:
+                self.decision_sources[len(self._history) + 1] = "GEMINI"
+            self._gemini_used.add(i)
         if terms and self.schedule:
             terms = TransportTerms(
                 terms.quantity, terms.price, terms.day, self.schedule
             )
-        return self._message(kind, terms)
+        message = self._message(kind, terms)
+        self._decision_cache = (len(self._history), message)
+        return message
 
     def submit(self, msg: Message, tick: int, reserve: Callable[[Agreement], bool]):
         if msg.message_id in self._seen:
